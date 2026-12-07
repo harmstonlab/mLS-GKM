@@ -27,6 +27,12 @@ Please cite the `mLS-GKM` arXiv paper if you use the multi-class, per-sequence m
 
 - Howard, K. & Harmston, N. *mLS-GKM: Efficient Multi-class Regulatory Sequence Classification with Gapped k-mer SVMs*, arXiv [q-bio.GN] [Preprint] (2026). [doi:10.48550/arXiv.2608.20576](https://doi.org/10.48550/arXiv.2608.20576)
 
+To cite the software itself, please use its Zenodo archive. The version described in the paper is:
+
+- Howard, K. & Harmston, N. *mLS-GKM: a multi-class, multi-threaded, memory-efficient gkm-SVM* (v0.2.0). Zenodo (2026). [doi:10.5281/zenodo.24928320](https://doi.org/10.5281/zenodo.24928320)
+
+Each release has its own DOI. [doi:10.5281/zenodo.24928319](https://doi.org/10.5281/zenodo.24928319) covers all versions and always resolves to the latest one.
+
 
 ### Installation
 

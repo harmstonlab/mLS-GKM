@@ -24,6 +24,7 @@ authors:
     affiliation: "School of Biosciences, Cardiff University"
     orcid: "https://orcid.org/0000-0002-8589-2938"
 repository-code: "https://github.com/harmstonlab/mLS-GKM"
+doi: "10.5281/zenodo.24928319"
 license: GPL-3.0-or-later
 version: "0.2.0"
 date-released: "2026-12-07"
