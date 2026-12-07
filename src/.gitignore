@@ -1,0 +1,7 @@
+# Built by `make` in this directory; `make install` copies the programs to ../bin
+*.o
+gkmtrain
+gkmpredict
+gkmexplain
+svmw_emalign
+gkmmatrix

@@ -1,0 +1,60 @@
+{
+  "upload_type": "software",
+  "title": "mLS-GKM: a multi-class, multi-threaded, memory-efficient gkm-SVM",
+  "creators": [
+    {
+      "name": "Howard, Kieran",
+      "affiliation": "School of Biosciences, Cardiff University",
+      "orcid": "0000-0003-3335-4940"
+    },
+    {
+      "name": "Harmston, Nathan",
+      "affiliation": "School of Biosciences, Cardiff University",
+      "orcid": "0000-0002-8589-2938"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "access_right": "open",
+  "keywords": [
+    "gkm-SVM",
+    "LS-GKM",
+    "gapped k-mer",
+    "support vector machine",
+    "multi-class classification",
+    "regulatory genomics",
+    "DNA sequence classification",
+    "model interpretation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2608.20576",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/harmstonlab/mLS-GKM",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Dongwon-Lee/lsgkm",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1371/journal.pcbi.1003711",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btw142",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btz322",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

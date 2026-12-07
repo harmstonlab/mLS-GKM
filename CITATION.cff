@@ -1,0 +1,97 @@
+cff-version: 1.2.0
+message: >-
+  If you use mLS-GKM, please cite the mLS-GKM paper (preferred-citation below).
+  Please also cite the gkm-SVM and LS-GKM papers, and the GkmExplain paper if
+  you use gkmexplain (listed under references).
+type: software
+title: "mLS-GKM: a multi-class, multi-threaded, memory-efficient gkm-SVM"
+abstract: >-
+  mLS-GKM extends LS-GKM, the gapped k-mer support vector machine (gkm-SVM)
+  for classifying regulatory DNA sequences. It adds multi-class classification
+  (one-vs-one models stored in a single model file), calibrated class
+  probabilities (-P: Platt scaling with Wu-Lin-Weng pairwise coupling), class
+  weights for imbalanced data (-w, -wb), per-sequence multi-threading in
+  gkmpredict and gkmexplain (-t), a streaming gkmexplain that gives identical
+  scores with lower peak memory, and checkpointing of long training runs (-C).
+  Two-class models are compatible with LS-GKM.
+authors:
+  - family-names: Howard
+    given-names: Kieran
+    affiliation: "School of Biosciences, Cardiff University"
+    orcid: "https://orcid.org/0000-0003-3335-4940"
+  - family-names: Harmston
+    given-names: Nathan
+    affiliation: "School of Biosciences, Cardiff University"
+    orcid: "https://orcid.org/0000-0002-8589-2938"
+repository-code: "https://github.com/harmstonlab/mLS-GKM"
+license: GPL-3.0-or-later
+version: "0.2.0"
+date-released: "2026-12-07"
+keywords:
+  - gkm-SVM
+  - LS-GKM
+  - gapped k-mer
+  - support vector machine
+  - multi-class classification
+  - regulatory genomics
+  - DNA sequence classification
+  - model interpretation
+preferred-citation:
+  type: article
+  title: "mLS-GKM: Efficient Multi-class Regulatory Sequence Classification with Gapped k-mer SVMs"
+  authors:
+    - family-names: Howard
+      given-names: Kieran
+    - family-names: Harmston
+      given-names: Nathan
+  journal: arXiv
+  status: preprint
+  year: 2026
+  doi: "10.48550/arXiv.2608.20576"
+  url: "https://arxiv.org/abs/2608.20576"
+references:
+  - type: article
+    title: "Enhanced Regulatory Sequence Prediction Using Gapped k-mer Features"
+    authors:
+      - family-names: Ghandi
+        given-names: Mahmoud
+      - family-names: Lee
+        given-names: Dongwon
+      - family-names: Mohammad-Noori
+        given-names: Morteza
+      - family-names: Beer
+        given-names: Michael A.
+    journal: PLoS Computational Biology
+    volume: 10
+    issue: 7
+    start: e1003711
+    year: 2014
+    doi: "10.1371/journal.pcbi.1003711"
+  - type: article
+    title: "LS-GKM: A new gkm-SVM for large-scale datasets"
+    authors:
+      - family-names: Lee
+        given-names: Dongwon
+    journal: Bioinformatics
+    volume: 32
+    issue: 14
+    start: 2196
+    end: 2198
+    year: 2016
+    doi: "10.1093/bioinformatics/btw142"
+  - type: article
+    title: "GkmExplain: fast and accurate interpretation of nonlinear gapped k-mer SVMs"
+    authors:
+      - family-names: Shrikumar
+        given-names: Avanti
+      - family-names: Prakash
+        given-names: Eva
+      - family-names: Kundaje
+        given-names: Anshul
+    journal: Bioinformatics
+    volume: 35
+    issue: 14
+    start: i173
+    end: i182
+    year: 2019
+    doi: "10.1093/bioinformatics/btz322"
