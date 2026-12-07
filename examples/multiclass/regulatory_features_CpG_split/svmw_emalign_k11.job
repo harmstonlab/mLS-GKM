@@ -1,0 +1,40 @@
+#!/bin/sh
+#SBATCH --partition=epyc
+#SBATCH --time=3-00:00
+#SBATCH --ntasks=1
+#SBATCH --mem=3G
+#SBATCH --cpus-per-task=3
+#SBATCH --job-name=reg_features_svmw_emalign
+#SBATCH --error=%x-%J.out
+#SBATCH --output=%x-%J.out
+
+shopt -s nullglob
+
+# gkmpredict -P writes one score column per class (model order), but -D writes one column per
+# class pair (i<j), so the D run needs the 6 pair names. "_pos" motifs favour the first-named class.
+CLASSES_P="enhancer,HCpG_Promoter,LCpG_Promoter,CTCF_binding_site"
+CLASSES_D="enhancer_vs_HCpGProm,enhancer_vs_LCpGProm,enhancer_vs_CTCF,HCpGProm_vs_LCpGProm,HCpGProm_vs_CTCF,LCpGProm_vs_CTCF"
+
+for top_frac in 1 5 10; do
+        for ftype in D P; do
+
+        if [ "${ftype}" = D ]; then classes="${CLASSES_D}"; else classes="${CLASSES_P}"; fi
+        marker_s=$(mktemp)
+        marker_d=$(mktemp)
+        ../../../bin/svmw_emalign \
+                -t 3 \
+                --classes "${classes}" \
+                --top_frac "${top_frac}" \
+                -n 20 \
+                ./motifs_${ftype}/kmers_11_scores.txt \
+                20 \
+                ./motifs_${ftype}
+            find ./motifs_${ftype} \
+                    -type f -name "*.meme" -newer "${marker_s}" -print0 \
+                | while IFS= read -r -d '' meme_file; do
+                        mv "${meme_file}" "${meme_file%.meme}_${top_frac}.meme"
+                    done
+
+            rm -f "${marker_s}" "${marker_d}"
+        done
+done

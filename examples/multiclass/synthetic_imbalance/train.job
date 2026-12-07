@@ -1,0 +1,74 @@
+#!/bin/sh
+#SBATCH --partition=epyc
+#SBATCH --time=3-00:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=8G
+#SBATCH --job-name=Synth_imbalance_train
+#SBATCH --error=%x-%A_%a.out
+#SBATCH --output=%x-%A_%a.out
+#SBATCH --array=1-10%1
+#SBATCH --prefer="ZEN5|ZEN3"
+
+# Train one scenario/weighting run. Usually submitted by submit_runs.sh, or by hand:
+#   sbatch --export=ALL,SCENARIO=ratio_10_1_1000,MODE=wb train.job
+# SCENARIO: a directory in FASTAs/ (see FASTAs/scenarios.tsv)
+# MODE: none (no class weights) or wb (gkmtrain -wb)
+# Optional: TRAIN_ARGS (default "-t 3 -c 10 -g 2"), CACHE_MB (default 7000)
+
+SLURM_ARRAY_TASK_ID=${SLURM_ARRAY_TASK_ID:-1}  # Default to 1 if not set
+
+SCENARIO=${SCENARIO:?SCENARIO is not set}
+MODE=${MODE:?MODE is not set}
+TRAIN_ARGS=${TRAIN_ARGS:-"-t 3 -c 10 -g 2"}
+CACHE_MB=${CACHE_MB:-7000}
+
+GKMTRAIN=../../../bin/gkmtrain
+RUN_DIR=./runs/${SCENARIO}__${MODE}
+OUTPUT=${RUN_DIR}/A_vs_B_vs_C.t3.model.txt
+
+case "$MODE" in
+    none) WEIGHT_ARGS="" ;;
+    wb)   WEIGHT_ARGS="-wb"
+          # an older gkmtrain would read -wb as a class-1 weight of 0
+          if ! $GKMTRAIN | grep -q -- ' -wb '; then
+              echo "$GKMTRAIN does not support -wb; rebuild and install mLS-GKM (make && make install)"
+              exit 1
+          fi ;;
+    *)    echo "MODE must be none or wb (got '$MODE')"
+          exit 1 ;;
+esac
+
+if [ ! -f "./FASTAs/${SCENARIO}/A_train.fa" ]; then
+    echo "No training data for scenario '$SCENARIO' (run create_synth.py first)"
+    exit 1
+fi
+
+mkdir -p "$RUN_DIR"
+
+# cancel this array's pending retries; only inside SLURM, where a bare "scancel -t PD"
+# would match every pending job of the user
+cancel_pending_retries() {
+    if [ -n "$SLURM_ARRAY_JOB_ID" ]; then
+        scancel -t PD "$SLURM_ARRAY_JOB_ID"
+    fi
+}
+
+if [ -f "$OUTPUT" ]; then
+    echo "Output file $OUTPUT already exists. Skipping training."
+    cancel_pending_retries
+    exit 0
+fi
+
+$GKMTRAIN \
+    -P \
+    -T 16 \
+    -m $CACHE_MB \
+    $TRAIN_ARGS $WEIGHT_ARGS \
+    -C ${RUN_DIR}/A_vs_B_vs_C.t3 \
+    ./FASTAs/${SCENARIO}/A_train.fa \
+    ./FASTAs/${SCENARIO}/B_train.fa \
+    ./FASTAs/${SCENARIO}/C_train.fa \
+    ${RUN_DIR}/A_vs_B_vs_C.t3
+
+cancel_pending_retries

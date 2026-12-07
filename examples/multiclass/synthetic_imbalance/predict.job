@@ -1,0 +1,44 @@
+#!/bin/sh
+#SBATCH --partition=epyc
+#SBATCH --time=1-00:00
+#SBATCH --ntasks=1
+#SBATCH --mem=1500M
+#SBATCH --cpus-per-task=48
+#SBATCH --job-name=Synth_imbalance_predict
+#SBATCH --error=%x-%A_%a.out
+#SBATCH --output=%x-%A_%a.out
+#SBATCH --array=0-1
+#SBATCH --prefer="ZEN5|ZEN3"
+
+# Score a run's own (class-proportion matched) test set. Usually submitted by
+# submit_runs.sh, or by hand:
+#   sbatch --export=ALL,SCENARIO=ratio_10_1_1000,MODE=wb predict.job
+
+SLURM_ARRAY_TASK_ID=${SLURM_ARRAY_TASK_ID:-1}  # Default to 1 if not set
+
+SCENARIO=${SCENARIO:?SCENARIO is not set}
+MODE=${MODE:?MODE is not set}
+
+SCRIPT=../../../bin/gkmpredict
+RUN_DIR=./runs/${SCENARIO}__${MODE}
+FASTA="./FASTAs/${SCENARIO}/combined_test.fa"
+MODEL="${RUN_DIR}/A_vs_B_vs_C.t3.model.txt"
+
+if [ ! -f "$MODEL" ]; then
+    echo "Model $MODEL not found (has training finished?)"
+    exit 1
+fi
+
+commands=(
+ "$SCRIPT -t $SLURM_CPUS_PER_TASK -D $FASTA $MODEL ${RUN_DIR}/predictions_D/combined_test_scores.txt"
+ "$SCRIPT -t $SLURM_CPUS_PER_TASK -P $FASTA $MODEL ${RUN_DIR}/predictions_P/combined_test_scores.txt"
+)
+
+make_dir_commands=(
+ "mkdir -p ${RUN_DIR}/predictions_D"
+ "mkdir -p ${RUN_DIR}/predictions_P"
+)
+
+echo "Running command: ${commands[$SLURM_ARRAY_TASK_ID]}"
+${make_dir_commands[$SLURM_ARRAY_TASK_ID]}
+${commands[$SLURM_ARRAY_TASK_ID]}
